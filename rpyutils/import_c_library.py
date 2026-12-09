@@ -12,9 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import importlib
+import importlib.util
 import os
-from pathlib import Path
+import sys
+import sysconfig
 from types import ModuleType
 from typing import Optional
 
@@ -40,19 +41,20 @@ def import_c_library(name: str, package: Optional[str] = None) -> ModuleType:
             return importlib.import_module(name, package=package)
     except ImportError as e:
         distro = os.environ.get('ROS_DISTRO', 'rolling')
-        if e.path is None:
-            import sysconfig
-            config_vars = sysconfig.get_config_var('EXT_SUFFIX')
-            if config_vars:
-                expected_path = Path(__file__).parents[1] / (
-                    name[1:] + config_vars)
-            assert not expected_path.is_file()
-            link = f'https://docs.ros.org/en/{distro}/How-To-Guides/Installation-Troubleshooting.html#import-failing-without-library-present-on-the-system'  # noqa: E501
+        page = f'https://docs.ros.org/en/{distro}/Get-Started/Installation/Installation-Troubleshooting.html'  # noqa: E501
+        module_name = importlib.util.resolve_name(name, package)
+        # Only when the extension itself is missing, not something that it imports
+        if isinstance(e, ModuleNotFoundError) and e.name == module_name:
+            parent, _, file_name = module_name.rpartition('.')
+            file_name += sysconfig.get_config_var('EXT_SUFFIX') or ''
+            expected_path = os.path.join(
+                next(iter(sys.modules[parent].__path__)), file_name) if parent else file_name
+            link = f'{page}#import-failing-without-library-present-on-the-system'
             e.msg += \
                 f"\nThe C extension '{expected_path}' isn't present on the " \
                 f"system. Please refer to '{link}' for possible solutions"
         if e.path is not None and os.path.isfile(e.path):
-            link = f'https://docs.ros.org/en/{distro}/How-To-Guides/Installation-Troubleshooting.html#import-failing-even-with-library-present-on-the-system'  # noqa: E501
+            link = f'{page}#import-failing-even-with-library-present-on-the-system'
             e.msg += \
                 f"\nThe C extension '{e.path}' failed to be imported while " \
                 f"being present on the system. Please refer to '{link}' for " \
