@@ -2,6 +2,16 @@
 Changelog for package rpyutils
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Fix import_c_library error messages (`#24 <https://github.com/ros2/rpyutils/issues/24>`_) (`#25 <https://github.com/ros2/rpyutils/issues/25>`_)
+  Update the troubleshooting links, which moved on rolling and lyrical.
+  Name the missing extension file correctly, only report it as missing
+  when it is the module that was not found, and don't replace the
+  ImportError with another exception.
+  (cherry picked from commit 1bc0ff636bc3f2c8d506f7d85d33ddac8a90ae1f)
+* Contributors: Michael Carroll
+
 0.7.2 (2026-04-09)
 ------------------
 * Enforce ament_mypy --ament-strict (`#22 <https://github.com/ros2/rpyutils/issues/22>`_)
