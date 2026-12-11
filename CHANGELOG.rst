@@ -2,6 +2,22 @@
 Changelog for package rpyutils
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Fix import_c_library error messages (`#24 <https://github.com/ros2/rpyutils/issues/24>`_)
+  Update the troubleshooting links, which moved on rolling and lyrical.
+  Name the missing extension file correctly, only report it as missing
+  when it is the module that was not found, and don't replace the
+  ImportError with another exception.
+* Use the SPDX identifier Apache-2.0 in license declarations (`#23 <https://github.com/ros2/rpyutils/issues/23>`_)
+  The <license> tags in package.xml and the license= fields in setup.py
+  spelled the license as prose ("Apache License 2.0", "Apache License,
+  Version 2.0", "Apache 2.0"). Use the SPDX identifier instead so the
+  declaration can be matched mechanically. The license itself does not
+  change.
+  Assisted-by: Claude Code:claude-opus-5 [git, gh]
+* Contributors: Michael Carroll
+
 0.8.0 (2026-05-05)
 ------------------
 
