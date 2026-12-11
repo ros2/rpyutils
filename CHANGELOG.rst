@@ -2,8 +2,8 @@
 Changelog for package rpyutils
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.8.1 (2026-12-11)
+------------------
 * Fix import_c_library error messages (`#24 <https://github.com/ros2/rpyutils/issues/24>`_)
   Update the troubleshooting links, which moved on rolling and lyrical.
   Name the missing extension file correctly, only report it as missing
